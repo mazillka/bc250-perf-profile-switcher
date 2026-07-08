@@ -5,6 +5,15 @@ if [ -z "$SUDO_USER" ]; then
     exit 1
 fi
 
+# Check if Decky Loader is installed
+if ! systemctl list-unit-files plugin_loader.service &>/dev/null || [ ! -d "/home/$SUDO_USER/homebrew/plugins" ]; then
+    echo "❌ Error: Decky Loader does not appear to be installed."
+    echo "Please install it first:"
+    echo "  https://decky.xyz/"
+    echo "  https://github.com/steamdeckhomebrew/decky-loader#-installation"
+    exit 1
+fi
+
 # Download the plugin zip file to a temp directory, regardless of where the script is run from
 TMP_DIR=$(mktemp -d)
 trap 'rm -rf "$TMP_DIR"' EXIT

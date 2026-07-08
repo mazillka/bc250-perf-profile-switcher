@@ -13,6 +13,8 @@ A [Decky Loader](https://github.com/SteamDeckHomebrew/decky-loader) plugin for d
 
 ## Requirements
 
+[Decky Loader](https://decky.xyz/) must be installed first — see the [installation guide](https://github.com/steamdeckhomebrew/decky-loader#-installation). The install script checks for it and will exit with a link if it's missing.
+
 The [`cyan-skillfish-governor-smu`](https://github.com/filippor/cyan-skillfish-governor/tree/smu) service must be installed and running. The plugin looks for the governor config at `/etc/cyan-skillfish-governor-smu/config.toml` and communicates via the `com.cyan.SkillFishGovernor` D-Bus interface.
 
 The plugin requests root access (Decky's `_root` flag) so it can restart Decky's plugin loader as part of self-updating.
